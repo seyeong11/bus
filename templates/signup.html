@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 420px; margin: 40px auto; background: white; padding: 32px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+    <h3 style="font-size: 1.4rem; font-weight: bold; margin-bottom: 8px; text-align: center; color: #0f172a;">학생 회원가입</h3>
+    <p style="font-size: 0.85rem; color: #64748b; text-align: center; margin-bottom: 24px;">경동대학교 셔틀버스 서비스 이용 등록</p>
+
+    <form method="POST" action="{{ url_for('signup') }}">
+        <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">학번 (7자리 이상)</label>
+            <input type="text" name="student_id" placeholder="예: 2221036" pattern="\d{7,10}" required
+                   style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">이름</label>
+            <input type="text" name="name" placeholder="홍길동" required
+                   style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-bottom: 6px;">비밀번호</label>
+            <input type="password" name="password" placeholder="비밀번호 설정" required
+                   style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <button type="submit" 
+                style="width: 100%; padding: 12px; background-color: #16a34a; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer;">
+            회원가입 완료
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: #64748b;">
+        이미 계정이 있으신가요? <a href="{{ url_for('login') }}" style="color: #0284c7; font-weight: bold; text-decoration: none;">로그인</a>
+    </div>
+</div>
+{% endblock %}

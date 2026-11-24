@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>경동대학교 셔틀버스 예약 시스템</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.5; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px 20px; }
+
+        .navbar { background-color: #ffffff; border-bottom: 1px solid #e2e8f0; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .nav-content { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.15rem; font-weight: 700; color: #0284c7; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; list-style: none; gap: 8px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #475569; font-size: 0.9rem; font-weight: 600; padding: 8px 12px; border-radius: 6px; transition: all 0.2s; }
+        .nav-links a:hover { background-color: #f1f5f9; color: #0f172a; }
+        .nav-btn { background-color: #0284c7 !important; color: white !important; }
+        .user-tag { font-size: 0.85rem; color: #0284c7; font-weight: bold; padding: 6px 10px; background: #e0f2fe; border-radius: 20px; }
+
+        .alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .alert-danger { background-color: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+        .alert-warning { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+        .alert-success { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .alert-info { background-color: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+
+        .footer { margin-top: 4rem; text-align: center; font-size: 0.85rem; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-content">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span>🚌</span> 경동대학교 셔틀 예약
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">시간표 조회</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('admin_dashboard') }}" style="color: #d97706; font-weight: bold;">⚙️ 관리자 모드</a></li>
+                    <li><span class="user-tag">{{ session.get('user_name') }} ({{ session.get('user_id') }})</span></li>
+                    <li><a href="{{ url_for('my_reservations') }}">내 예약</a></li>
+                    <li><a href="{{ url_for('logout') }}" style="color: #ef4444;">로그아웃</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">로그인</a></li>
+                    <li><a href="{{ url_for('signup') }}" class="nav-btn">회원가입</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+       <p>
+            경동대학교 메트로폴캠퍼스 무료 셔틀버스 예약 시스템 | 취업복지처: 031-869-9716
+            <span style="margin: 0 8px; color: #cbd5e1;">|</span>
+            <a href="{{ url_for('admin_login') }}" style="color: #94a3b8; text-decoration: none; font-size: 0.8rem;">운영관리 콘솔</a>
+        </p>
+    </footer>
+</body>
+</html>
